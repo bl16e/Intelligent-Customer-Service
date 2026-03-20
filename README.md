@@ -102,14 +102,3 @@ customer_service/
 ├── docker-compose.yml
 └── pyproject.toml
 ```
-
-## 已修复的 Bug
-
-| Bug | 位置 | 说明 |
-|-----|------|------|
-| B1 | dialog_manager | `EnhancedRetriever` 不存在，改为 `VectorRetriever` |
-| B2 | dialog_manager | 硬编码模型路径，改用 `settings.qwen_model_name` |
-| B3 | dialog_manager | `order_data` 未初始化，改用 `OrderRepository` |
-| B4 | answer_generator | `generate()` 签名错误，添加 `history` 参数 |
-| B5 | config | `logger` 在定义前使用，重构为 `pydantic-settings` |
-| B6 | requirements | 缺少 `rank-bm25`、`chromadb`、`jieba`；移除无效 `logging==0.4.9.6` | 
