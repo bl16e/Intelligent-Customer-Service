@@ -1,0 +1,291 @@
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Plan to implement                                                                                                    │
+│                                                                                                                      │
+│ 智能客服系统完整重构计划                                                                                             │
+│                                                                                                                      │
+│ Context                                                                                                              │
+│                                                                                                                      │
+│ 项目为一个中文智能客服系统（创建于 2025 年 3 月），包含 RAG、意图识别和 LLM 回复三大模块。                           │
+│ 当前项目存在以下问题：                                                                                               │
+│ - 5 个关键 Bug 导致系统无法正常运行                                                                                  │
+│ - 代码结构混乱（空目录、Jupyter checkpoints 污染、模块职责不清）                                                     │
+│ - 依赖版本过时（Flask 2.0.1、pip 中 logging 包错误）                                                                 │
+│ - 缺少 GitHub 发布所需的工程文件（.gitignore、pyproject.toml、Dockerfile 等）                                        │
+│ - 无类型注解、无完整测试、无异常层次                                                                                 │
+│                                                                                                                      │
+│ 重构目标：完整重写为现代 Python 项目结构，修复所有 Bug，可直接上传 GitHub。                                          │
+│                                                                                                                      │
+│ ---                                                                                                                  │
+│ 关键 Bug 清单（修复优先级最高）                                                                                      │
+│                                                                                                                      │
+│ ┌─────┬──────────────────────────────────┬──────────────────────────────────────────────┬────────────────────────┐   │
+│ │ Bug │               位置               │                     问题                     │        修复方式        │   │
+│ ├─────┼──────────────────────────────────┼──────────────────────────────────────────────┼────────────────────────┤   │
+│ │ B1  │ modules/dialog_manager.py:6      │ EnhancedRetriever 不存在，应为               │ 修改 import 及实例化   │   │
+│ │     │                                  │ VectorRetriever                              │                        │   │
+│ ├─────┼──────────────────────────────────┼──────────────────────────────────────────────┼────────────────────────┤   │
+│ │ B2  │ modules/dialog_manager.py:21     │ './Qwen1.5-4B-Chat' 硬编码路径               │ 使用 settings.qwen_mod │   │
+│ │     │                                  │                                              │ el_name                │   │
+│ ├─────┼──────────────────────────────────┼──────────────────────────────────────────────┼────────────────────────┤   │
+│ │     │ modules/dialog_manager.py.__init │                                              │ 调用 self.order_data = │   │
+│ │ B3  │ __                               │ self.order_data 未初始化（AttributeError）   │  self._load_order_data │   │
+│ │     │                                  │                                              │ ()                     │   │
+│ ├─────┼──────────────────────────────────┼──────────────────────────────────────────────┼────────────────────────┤   │
+│ │ B4  │ modules/qwen_answer_generator.py │ generate(context, query, max_length) 被传入  │ 添加 history 参数      │   │
+│ │     │ :31                              │ history 列表作为 max_length                  │                        │   │
+│ ├─────┼──────────────────────────────────┼──────────────────────────────────────────────┼────────────────────────┤   │
+│ │ B5  │ config.py:27                     │ logger 在定义前被使用                        │ 移动 logging           │   │
+│ │     │                                  │                                              │ 初始化到文件顶部       │   │
+│ ├─────┼──────────────────────────────────┼──────────────────────────────────────────────┼────────────────────────┤   │
+│ │ B6  │ requirements.txt                 │ 缺少 rank-bm25、chromadb、jieba、colorama；  │ 修正 requirements      │   │
+│ │     │                                  │ 包含无效的 logging==0.4.9.6                  │                        │   │
+│ └─────┴──────────────────────────────────┴──────────────────────────────────────────────┴────────────────────────┘   │
+│                                                                                                                      │
+│ ---                                                                                                                  │
+│ 新项目结构（src/ 布局）                                                                                              │
+│                                                                                                                      │
+│ customer_service/                                                                                                                │
+│ ├── src/                                                                                                             │
+│ │   └── customer_service/                                                                                                        │
+│ │       ├── __init__.py              # 版本号                                                                        │
+│ │       ├── app.py                   # Flask 应用工厂 create_app()                                                   │
+│ │       ├── config.py                # Settings (pydantic-settings)                                                  │
+│ │       ├── exceptions.py            # 自定义异常层次                                                                │
+│ │       │                                                                                                            │
+│ │       ├── api/                     # HTTP 层                                                                       │
+│ │       │   ├── __init__.py                                                                                          │
+│ │       │   ├── routes.py            # Blueprint: /chat /status /set_mode                                            │
+│ │       │   └── schemas.py           # Pydantic 请求/响应模型                                                        │
+│ │       │                                                                                                            │
+│ │       ├── core/                    # 业务逻辑                                                                      │
+│ │       │   ├── __init__.py                                                                                          │
+│ │       │   ├── dialog_manager.py    # 主编排器（修复 B1-B3）                                                        │
+│ │       │   ├── intent_classifier.py # BERT 意图分类（添加类型注解）                                                 │
+│ │       │   └── answer_generator.py  # Qwen 生成（修复 B4，添加 history 参数）                                       │
+│ │       │                                                                                                            │
+│ │       ├── retrieval/               # RAG 检索层                                                                    │
+│ │       │   ├── __init__.py                                                                                          │
+│ │       │   ├── retriever.py         # 整合后的混合检索（VectorRetriever + BM25）                                    │
+│ │       │   ├── vector_store.py      # ChromaDB 封装                                                                 │
+│ │       │   ├── reranker.py          # BGE 重排序                                                                    │
+│ │       │   └── query_expander.py    # LLM 查询扩展                                                                  │
+│ │       │                                                                                                            │
+│ │       └── data/                    # 数据访问层                                                                    │
+│ │           ├── __init__.py                                                                                          │
+│ │           ├── product_repository.py  # products.json 类型化访问                                                    │
+│ │           └── order_repository.py   # orders.json 类型化访问                                                       │
+│ │                                                                                                                    │
+│ ├── data/                            # 静态数据文件                                                                  │
+│ │   ├── products.json                                                                                                │
+│ │   ├── orders.json                                                                                                  │
+│ │   ├── qa.json                                                                                                      │
+│ │   ├── policies.json                # 从 config.py 中提取的政策文本                                                 │
+│ │   ├── templates.json               # 从 config.py 中提取的回复模板                                                 │
+│ │   └── training_data.json           # 从 training_data.py 转换                                                      │
+│ │                                                                                                                    │
+│ ├── model_weights/                   # 本地模型（gitignore）                                                         │
+│ │   ├── bert-base-chinese/                                                                                           │
+│ │   └── intent_classifier/                                                                                           │
+│ │                                                                                                                    │
+│ ├── tests/                                                                                                           │
+│ │   ├── __init__.py                                                                                                  │
+│ │   ├── conftest.py                  # pytest fixtures                                                               │
+│ │   ├── unit/                                                                                                        │
+│ │   │   ├── test_intent_classifier.py                                                                                │
+│ │   │   ├── test_retriever.py                                                                                        │
+│ │   │   ├── test_answer_generator.py                                                                                 │
+│ │   │   └── test_dialog_manager.py                                                                                   │
+│ │   ├── integration/                                                                                                 │
+│ │   │   └── test_api.py                                                                                              │
+│ │   └── fixtures/                                                                                                    │
+│ │       ├── sample_products.json                                                                                     │
+│ │       └── sample_queries.json                                                                                      │
+│ │                                                                                                                    │
+│ ├── scripts/                                                                                                         │
+│ │   ├── train_classifier.py          # 训练意图分类器                                                                │
+│ │   ├── evaluate.py                  # 系统评估（替代 test_customer_service.py）                                                 │
+│ │   └── chat_client.py               # CLI 对话客户端（替代 chat.py）                                                │
+│ │                                                                                                                    │
+│ ├── logs/                            # 运行时日志（gitignore）                                                       │
+│ │                                                                                                                    │
+│ ├── pyproject.toml                   # 现代依赖管理 + 项目元数据                                                     │
+│ ├── requirements.txt                 # 修复后的运行时依赖                                                            │
+│ ├── requirements-dev.txt             # 开发/测试依赖                                                                 │
+│ ├── .env.example                     # 环境变量模板                                                                  │
+│ ├── .gitignore                       # Python 标准 + 模型文件                                                        │
+│ ├── Dockerfile                       # 多阶段构建                                                                    │
+│ ├── docker-compose.yml               # 本地开发                                                                      │
+│ ├── logging.conf                     # 日志配置                                                                      │
+│ ├── README.md                        # 完整重写，含 badge、快速开始                                                  │
+│ └── CONTRIBUTING.md                                                                                                  │
+│                                                                                                                      │
+│ 删除的文件/目录：                                                                                                    │
+│ - core/answer_generator.py（空文件）                                                                                 │
+│ - utils/（功能迁移至 src/customer_service/retrieval/）                                                                           │
+│ - modules/（迁移至 src/customer_service/core/）                                                                                  │
+│ - .ipynb_checkpoints/（gitignore）                                                                                   │
+│ - *.mdl 文件                                                                                                         │
+│ - app.log（移至 logs/）                                                                                              │
+│ - base_test_results.json, rag_test_results.json, hybrid_test_results.json（测试输出，gitignore）                     │
+│                                                                                                                      │
+│ ---                                                                                                                  │
+│ 关键模块变更                                                                                                         │
+│                                                                                                                      │
+│ config.py → pydantic-settings                                                                                        │
+│                                                                                                                      │
+│ from pydantic_settings import BaseSettings                                                                           │
+│                                                                                                                      │
+│ class Settings(BaseSettings):                                                                                        │
+│     host: str = "0.0.0.0"                                                                                            │
+│     port: int = 5000                                                                                                 │
+│     debug: bool = False                                                                                              │
+│     default_mode: str = "hybrid"                                                                                     │
+│     qwen_model_name: str = "Qwen/Qwen1.5-4B"                                                                         │
+│     bert_model_name: str = "bert-base-chinese"                                                                       │
+│     intent_model_path: str = "./model_weights/intent_classifier"                                                     │
+│     embedding_model_name: str = "paraphrase-multilingual-MiniLM-L12-v2"                                              │
+│     reranker_model_name: str = "BAAI/bge-reranker-base"                                                              │
+│     data_dir: str = "./data"                                                                                         │
+│     vector_similarity_threshold: float = 0.3                                                                         │
+│     bm25_top_k: int = 5                                                                                              │
+│     rerank_top_k: int = 3                                                                                            │
+│                                                                                                                      │
+│     class Config:                                                                                                    │
+│         env_file = ".env"                                                                                            │
+│                                                                                                                      │
+│ app.py → 应用工厂模式                                                                                                │
+│                                                                                                                      │
+│ def create_app(settings: Settings | None = None) -> Flask:                                                           │
+│     app = Flask(__name__)                                                                                            │
+│     dialog_manager = DialogManager(settings)                                                                         │
+│     app.extensions["dialog_manager"] = dialog_manager                                                                │
+│     app.register_blueprint(bp)                                                                                       │
+│     return app                                                                                                       │
+│                                                                                                                      │
+│ 数据分离                                                                                                             │
+│                                                                                                                      │
+│ - POLICY_DOCS（当前在 config.py 中）→ data/policies.json                                                             │
+│ - RESPONSE_TEMPLATES（当前在 config.py 中）→ data/templates.json                                                     │
+│ - TRAINING_DATA（当前 .py 格式）→ data/training_data.json                                                            │
+│                                                                                                                      │
+│ 检索层整合                                                                                                           │
+│                                                                                                                      │
+│ - 合并 modules/retriever.py（VectorRetriever）和 utils/vector_store.py 为统一的 src/customer_service/retrieval/ 包               │
+│ - HybridRetriever = 密集检索（ChromaDB）+ 稀疏检索（BM25）+ 可选重排序                                               │
+│                                                                                                                      │
+│ ---                                                                                                                  │
+│ 实现步骤                                                                                                             │
+│                                                                                                                      │
+│ 1. 初始化 GitHub 仓库结构                                                                                            │
+│   - 创建 .gitignore、pyproject.toml、requirements.txt（修复版）、requirements-dev.txt                                │
+│   - 创建 src/customer_service/__init__.py                                                                                        │
+│   - 创建 src/customer_service/exceptions.py                                                                                      │
+│ 2. 迁移并修复配置层                                                                                                  │
+│   - 创建新 src/customer_service/config.py（pydantic-settings）                                                                   │
+│   - 创建 data/policies.json（从 config.py 提取政策文本）                                                             │
+│   - 创建 data/templates.json（从 config.py 提取回复模板）                                                            │
+│   - 创建 data/training_data.json（从 training_data.py 转换）                                                         │
+│ 3. 迁移数据访问层                                                                                                    │
+│   - src/customer_service/data/product_repository.py                                                                              │
+│   - src/customer_service/data/order_repository.py                                                                                │
+│ 4. 迁移并重构检索层                                                                                                  │
+│   - src/customer_service/retrieval/vector_store.py（ChromaDB，保留现有实现）                                                     │
+│   - src/customer_service/retrieval/retriever.py（整合 VectorRetriever，添加类型注解）                                            │
+│   - src/customer_service/retrieval/reranker.py（迁移自 utils/reranker.py）                                                       │
+│   - src/customer_service/retrieval/query_expander.py（迁移自 utils/query_expander.py）                                           │
+│ 5. 迁移并修复核心层（修复 B1-B4）                                                                                    │
+│   - src/customer_service/core/intent_classifier.py（迁移，添加类型注解）                                                         │
+│   - src/customer_service/core/answer_generator.py（修复 B4，添加 history 参数）                                                  │
+│   - src/customer_service/core/dialog_manager.py（修复 B1-B3）                                                                    │
+│ 6. 创建 API 层                                                                                                       │
+│   - src/customer_service/api/schemas.py（Pydantic 请求/响应模型）                                                                │
+│   - src/customer_service/api/routes.py（Blueprint）                                                                              │
+│   - src/customer_service/app.py（应用工厂）                                                                                      │
+│ 7. 创建测试层                                                                                                        │
+│   - tests/conftest.py                                                                                                │
+│   - tests/unit/（4 个单元测试文件）                                                                                  │
+│   - tests/integration/test_api.py                                                                                    │
+│ 8. 创建脚本层                                                                                                        │
+│   - scripts/train_classifier.py                                                                                      │
+│   - scripts/chat_client.py                                                                                           │
+│ 9. 创建工程文件                                                                                                      │
+│   - Dockerfile（多阶段）                                                                                             │
+│   - docker-compose.yml                                                                                               │
+│   - .env.example                                                                                                     │
+│   - logging.conf                                                                                                     │
+│   - 重写 README.md                                                                                                   │
+│   - CONTRIBUTING.md                                                                                                  │
+│ 10. 创建 GitHub 仓库并推送                                                                                           │
+│   - git init + git add + git commit                                                                                  │
+│   - gh repo create 创建 GitHub 仓库                                                                                  │
+│   - git push                                                                                                         │
+│                                                                                                                      │
+│ ---                                                                                                                  │
+│ 验证方式                                                                                                             │
+│                                                                                                                      │
+│ 1. 结构验证：tree src/ 确认所有模块到位                                                                              │
+│ 2. 导入验证：python -c "from customer_service.app import create_app; print('OK')" （不加载 GPU 模型）                            │
+│ 3. 单元测试：pytest tests/unit/ -v（mock 所有模型，无需 GPU）                                                        │
+│ 4. 集成测试：pytest tests/integration/ -v（mock DialogManager）                                                      │
+│ 5. API 启动：python -m customer_service 或 flask run                                                                             │
+│ 6. Docker 构建：docker build -t customer_service .                                                                               │
+│                                                                                                                      │
+│ ---                                                                                                                  │
+│ 涉及的关键文件（原始路径）                                                                                           │
+│                                                                                                                      │
+│ - E:/Document/customer_service/modules/dialog_manager.py — 包含 3 个关键 Bug，为核心编排器                                       │
+│ - E:/Document/customer_service/modules/retriever.py — VectorRetriever，需与 vector_store.py 整合                                 │
+│ - E:/Document/customer_service/modules/intent_classifier.py — BERT 分类器，训练代码需提取到 scripts/                             │
+│ - E:/Document/customer_service/modules/qwen_answer_generator.py — LLM 生成，需修复 generate() 签名                               │
+│ - E:/Document/customer_service/config.py — 混合了配置和数据加载，需拆分                                                          │
+│ - E:/Document/customer_service/utils/vector_store.py — ChromaDB 封装，保留并迁移                                                 │
+│ - E:/Document/customer_service/utils/reranker.py — BGE 重排序，迁移到 retrieval/                                                 │
+│ - E:/Document/customer_service/utils/query_expander.py — 查询扩展，迁移到 retrieval/                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+● Recalled 1 memory, searched for 1 pattern, read 11 files (ctrl+o to expand)
+
+✻ Churned for 5m 41s
+
+❯ 下一步该做什么？
+
+❯ 继续
+
+✻ Crunched for 52s
+
+❯ 继续
+
+✻ Crunched for 56s
+
+❯ 继续
+
+✻ Crunched for 46s
+
+❯ /cost
+  ⎿  Total cost:            $2.42
+     Total duration (API):  28m 19s
+     Total duration (wall): 44m 57s
+     Total code changes:    243 lines added, 0 lines removed
+     Usage by model:
+        claude-sonnet-4-6:  42 input, 17.5k output, 1.3m cache read, 428.2k cache write ($2.25)
+         claude-haiku-4-5:  45 input, 12.2k output, 419.7k cache read, 53.4k cache write ($0.1698)
+
+❯ 按照之前的方案对项目进行优化
+
+✻ Worked for 1m 6s
+
+  9 tasks (0 done, 9 open)
+  ◻ Step 1: Create project skeleton files (.gitignore, pyproject.toml, requirements)
+  ◻ Step 2: Migrate and fix config layer
+  ◻ Step 3: Create data access layer
+  ◻ Step 4: Migrate retrieval layer
+  ◻ Step 5: Migrate and fix core layer (B1-B4)
+  ◻ Step 6: Create API layer
+  ◻ Step 7: Create test layer
+  ◻ Step 8: Create scripts
+  ◻ Step 9: Create engineering files
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ accept edits on (meta+m to cycle) · ctrl+t to hide tasks

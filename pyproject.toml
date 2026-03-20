@@ -1,5 +1,5 @@
 [project]
-name = "kefu"
+name = "customer_service"
 version = "1.0.0"
 description = "智能客服系统 — RAG + 意图识别 + LLM 回复"
 readme = "README.md"
@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.scripts]
-kefu = "kefu.__main__:main"
+customer_service = "customer_service.__main__:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

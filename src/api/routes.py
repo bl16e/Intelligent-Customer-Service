@@ -6,7 +6,7 @@ from datetime import datetime
 
 from flask import Blueprint, current_app, jsonify, request
 
-from kefu.api.schemas import ChatRequest, SetModeRequest
+from customer_service.api.schemas import ChatRequest, SetModeRequest
 
 logger = logging.getLogger(__name__)
 

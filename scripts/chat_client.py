@@ -6,8 +6,8 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from kefu.config import get_settings
-from kefu.core.dialog_manager import DialogManager
+from src.customer_service.config import get_settings
+from src.customer_service.core.dialog_manager import DialogManager
 
 
 def main() -> None:

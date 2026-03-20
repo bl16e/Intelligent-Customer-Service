@@ -3,13 +3,13 @@ from unittest.mock import MagicMock, patch
 import torch
 import pytest
 
-from kefu.core.intent_classifier import IntentClassifier, INTENT_LABELS
+from src.customer_service.core.intent_classifier import IntentClassifier, INTENT_LABELS
 
 
 @pytest.fixture
 def classifier(settings, tmp_path):
-    with patch("kefu.core.intent_classifier.BertTokenizer") as mock_tok_cls, \
-         patch("kefu.core.intent_classifier.BertForSequenceClassification") as mock_model_cls:
+    with patch("src.customer_service.core.intent_classifier.BertTokenizer") as mock_tok_cls, \
+         patch("src.customer_service.core.intent_classifier.BertForSequenceClassification") as mock_model_cls:
 
         mock_tok = MagicMock()
         mock_tok_cls.from_pretrained.return_value = mock_tok
@@ -40,8 +40,8 @@ def test_predict_returns_label_and_confidence(classifier):
 
 
 def test_predict_returns_other_on_error(settings, tmp_path):
-    with patch("kefu.core.intent_classifier.BertTokenizer") as mock_tok_cls, \
-         patch("kefu.core.intent_classifier.BertForSequenceClassification") as mock_model_cls:
+    with patch("customer_service.core.intent_classifier.BertTokenizer") as mock_tok_cls, \
+         patch("customer_service.core.intent_classifier.BertForSequenceClassification") as mock_model_cls:
 
         mock_tok = MagicMock()
         mock_tok_cls.from_pretrained.return_value = mock_tok

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import json; d=json.load\\(open\\('E:/Document/customer_service/data/training_data.json',encoding='utf-8'\\)\\); print\\(len\\(d\\), d[0]\\)\")",
+      "Bash(gh auth:*)",
+      "Bash(cd E:/Document/customer_service && mkdir -p src/customer_service && cp -r src/__init__.py src/__main__.py src/api src/app.py src/config.py src/core src/data src/exceptions.py src/retrieval src/customer_service/ 2>&1)"
+    ]
+  }
+}

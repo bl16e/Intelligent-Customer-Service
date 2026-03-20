@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import torch
 from transformers import BertForSequenceClassification, BertTokenizer
 
-from kefu.exceptions import ModelLoadError
+from customer_service.exceptions import ModelLoadError
 
 if TYPE_CHECKING:
     pass

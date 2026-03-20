@@ -5,7 +5,7 @@ import json
 import logging
 from typing import Any
 
-from kefu.exceptions import DataError
+from customer_service.exceptions import DataError
 
 logger = logging.getLogger(__name__)
 

@@ -1,6 +1,6 @@
 """OrderRepository 单元测试"""
 import pytest
-from kefu.data.order_repository import OrderRepository
+from src.customer_service.data.order_repository import OrderRepository
 
 
 def test_get_orders_by_user(settings):

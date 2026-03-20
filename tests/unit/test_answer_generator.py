@@ -3,13 +3,13 @@ from unittest.mock import MagicMock, patch
 import torch
 import pytest
 
-from kefu.core.answer_generator import AnswerGenerator
+from src.customer_service.core.answer_generator import AnswerGenerator
 
 
 @pytest.fixture
 def generator():
-    with patch("kefu.core.answer_generator.AutoTokenizer") as mock_tok_cls, \
-         patch("kefu.core.answer_generator.AutoModelForCausalLM") as mock_model_cls:
+    with patch("src.customer_service.core.answer_generator.AutoTokenizer") as mock_tok_cls, \
+         patch("src.customer_service.core.answer_generator.AutoModelForCausalLM") as mock_model_cls:
 
         mock_tok = MagicMock()
         mock_tok.return_value = {"input_ids": torch.zeros(1, 5, dtype=torch.long),
@@ -44,8 +44,8 @@ def test_generate_with_history(generator):
 
 
 def test_generate_handles_exception():
-    with patch("kefu.core.answer_generator.AutoTokenizer") as mock_tok_cls, \
-         patch("kefu.core.answer_generator.AutoModelForCausalLM") as mock_model_cls:
+    with patch("src.customer_service.core.answer_generator.AutoTokenizer") as mock_tok_cls, \
+         patch("src.customer_service.core.answer_generator.AutoModelForCausalLM") as mock_model_cls:
 
         mock_tok = MagicMock()
         mock_tok_cls.from_pretrained.return_value = mock_tok

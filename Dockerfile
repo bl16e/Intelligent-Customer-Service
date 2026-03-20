@@ -31,4 +31,4 @@ EXPOSE 5000
 
 ENV PYTHONUNBUFFERED=1
 
-CMD ["python", "-m", "kefu"]
+CMD ["python", "-m", "customer_service"]

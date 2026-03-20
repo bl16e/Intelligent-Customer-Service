@@ -1,6 +1,6 @@
 """ProductRepository 单元测试"""
 import pytest
-from kefu.data.product_repository import ProductRepository
+from src.customer_service.data.product_repository import ProductRepository
 
 
 def test_get_all(settings):

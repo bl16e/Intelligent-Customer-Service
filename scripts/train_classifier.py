@@ -22,8 +22,8 @@ from transformers import (
 # 支持从项目根目录直接运行
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from kefu.config import get_settings
-from kefu.core.intent_classifier import INTENT_LABELS
+from src.customer_service.config import get_settings
+from src.customer_service.core.intent_classifier import INTENT_LABELS
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)

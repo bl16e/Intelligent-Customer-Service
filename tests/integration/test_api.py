@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from flask import Flask
 
-from kefu.api.routes import bp
+from src.customer_service.api.routes import bp
 
 
 @pytest.fixture

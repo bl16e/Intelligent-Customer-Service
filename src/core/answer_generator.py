@@ -7,7 +7,7 @@ from typing import Any
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from kefu.exceptions import ModelLoadError, GenerationError
+from customer_service.exceptions import ModelLoadError, GenerationError
 
 logger = logging.getLogger(__name__)
 

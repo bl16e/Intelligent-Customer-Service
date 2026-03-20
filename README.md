@@ -39,7 +39,7 @@ python scripts/train_classifier.py
 ### 4. 启动服务
 
 ```bash
-python -m kefu
+python -m customer_service
 ```
 
 ### 5. Docker 启动
@@ -80,14 +80,14 @@ pytest tests/unit/ -v
 pytest tests/integration/ -v
 
 # 全量
-pytest -v --cov=src/kefu
+pytest -v --cov=src/customer_service
 ```
 
 ## 项目结构
 
 ```
-kefu/
-├── src/kefu/
+customer_service/
+├── src/
 │   ├── config.py          # pydantic-settings 配置
 │   ├── exceptions.py      # 自定义异常层次
 │   ├── app.py             # Flask 应用工厂

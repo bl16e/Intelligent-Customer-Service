@@ -6,12 +6,12 @@ import logging
 from datetime import datetime
 from typing import Any
 
-from kefu.config import Settings
-from kefu.core.answer_generator import AnswerGenerator
-from kefu.core.intent_classifier import IntentClassifier
-from kefu.data.order_repository import OrderRepository
-from kefu.data.product_repository import ProductRepository
-from kefu.retrieval.retriever import VectorRetriever
+from customer_service.config import Settings
+from customer_service.core.answer_generator import AnswerGenerator
+from customer_service.core.intent_classifier import IntentClassifier
+from customer_service.data.order_repository import OrderRepository
+from customer_service.data.product_repository import ProductRepository
+from customer_service.retrieval.retriever import VectorRetriever
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ class DialogManager:
 
     def __init__(self, settings: Settings | None = None) -> None:
         if settings is None:
-            from kefu.config import get_settings
+            from customer_service.config import get_settings
             settings = get_settings()
         self.settings = settings
 
