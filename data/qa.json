@@ -1,0 +1,104 @@
+{
+    "training_data": [
+        {
+            "question": "华为Mate60Pro有什么规格参数",
+            "intent": "product_spec",
+            "answer": "华为Mate60Pro的屏幕是6.82英寸OLED，处理器是麒麟9000S，内存12GB，存储512GB，电池5000mAh。"
+        },
+        {
+            "question": "小米14 Pro的配置如何",
+            "intent": "product_spec",
+            "answer": "小米14 Pro配备6.73英寸AMOLED屏幕，搭载骁龙8 Gen 3处理器，内存12GB，存储256GB，电池容量4880mAh。"
+        },
+        {
+            "question": "MacBook Pro的内存是多少",
+            "intent": "product_spec",
+            "answer": "MacBook Pro M3的内存是16GB。"
+        },
+        {
+            "question": "索尼耳机的电池续航时间",
+            "intent": "product_spec",
+            "answer": "索尼WH-1000XM5耳机的电池续航时间为30小时。"
+        },
+        {
+            "question": "iPad Pro的处理器是什么",
+            "intent": "product_spec",
+            "answer": "iPad Pro 2023搭载的是M2处理器。"
+        },
+        {
+            "question": "什么时候发货",
+            "intent": "shipping_policy",
+            "answer": "我们的发货政策是：工作日16点前订单当天发货，16点后次日发货。"
+        },
+        {
+            "question": "发货需要多久",
+            "intent": "shipping_policy",
+            "answer": "我们的发货政策是工作日16点前下单当天发货，16点后次日发货。"
+        },
+        {
+            "question": "怎么申请退货",
+            "intent": "return_policy",
+            "answer": "我们支持7天无理由退货，商品需保持原包装完整。您可以在订单详情页申请退货。"
+        },
+        {
+            "question": "退货政策是什么",
+            "intent": "return_policy",
+            "answer": "我们支持7天无理由退货，但商品需保持原包装完整。"
+        },
+        {
+            "question": "华为Mate60Pro多少钱",
+            "intent": "price_query",
+            "answer": "华为Mate60Pro的售价为6999元。"
+        },
+        {
+            "question": "小米14 Pro价格",
+            "intent": "price_query",
+            "answer": "小米14 Pro的价格是4999元。"
+        },
+        {
+            "question": "MacBook Pro的价格",
+            "intent": "price_query",
+            "answer": "MacBook Pro M3的价格为14999元。"
+        },
+        {
+            "question": "我的订单什么时候到",
+            "intent": "order_status",
+            "answer": "您的订单当前状态是已发货，预计1-3天内送达。"
+        },
+        {
+            "question": "我的订单发货了吗",
+            "intent": "order_status",
+            "answer": "您的订单已于今天上午发出，物流单号已更新到订单信息中。"
+        },
+        {
+            "question": "订单跟踪号是什么",
+            "intent": "order_status",
+            "answer": "您的订单物流单号是SF1234567890，可以在顺丰官网查询配送进度。"
+        },
+        {
+            "question": "订单物流状态",
+            "intent": "order_status",
+            "answer": "您的订单目前物流状态为运输中，预计明天送达。"
+        },
+        {
+            "question": "你好",
+            "intent": "other",
+            "answer": "您好！我是智能客服助手，很高兴为您服务。请问有什么可以帮您？"
+        },
+        {
+            "question": "谢谢",
+            "intent": "other",
+            "answer": "不客气！如果还有其他问题，随时都可以询问我。"
+        },
+        {
+            "question": "在吗",
+            "intent": "other",
+            "answer": "您好，我在的，有什么可以帮您？"
+        },
+        {
+            "question": "你是谁",
+            "intent": "other",
+            "answer": "我是智能客服助手，可以回答您关于商品、订单、物流等方面的问题。"
+        }
+    ]
+}

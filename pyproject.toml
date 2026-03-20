@@ -1,0 +1,45 @@
+[project]
+name = "kefu"
+version = "1.0.0"
+description = "智能客服系统 — RAG + 意图识别 + LLM 回复"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    "flask>=3.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "torch>=2.1",
+    "transformers>=4.40",
+    "sentence-transformers>=3.0",
+    "chromadb>=0.5",
+    "rank-bm25>=0.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "accelerate>=0.30",
+    "einops>=0.7",
+    "sentencepiece>=0.1.99",
+    "protobuf>=4.25",
+    "tiktoken>=0.6",
+    "jieba>=0.42",
+    "colorama>=0.4",
+]
+
+[project.scripts]
+kefu = "kefu.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

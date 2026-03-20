@@ -1,0 +1,167 @@
+{
+    "orders": {
+        "O001": {
+            "user_id": "U001",
+            "order_time": "2024-03-15 14:30:00",
+            "status": "已发货",
+            "tracking_number": "SF1234567890",
+            "products": [
+                {"product_id": "P001", "quantity": 1, "price": 6999}
+            ],
+            "total_amount": 6999,
+            "shipping_address": "北京市朝阳区xxx",
+            "estimated_delivery": "2024-03-17"
+        },
+        "O002": {
+            "user_id": "U002",
+            "order_time": "2024-03-16 09:15:00",
+            "status": "待发货",
+            "products": [
+                {"product_id": "P004", "quantity": 1, "price": 2699},
+                {"product_id": "P009", "quantity": 1, "price": 1899}
+            ],
+            "total_amount": 4598,
+            "shipping_address": "上海市浦东新区xxx"
+        },
+        "O003": {
+            "user_id": "U003",
+            "order_time": "2024-03-16 15:45:00",
+            "status": "已签收",
+            "tracking_number": "SF1234567891",
+            "products": [
+                {"product_id": "P003", "quantity": 1, "price": 14999}
+            ],
+            "total_amount": 14999,
+            "shipping_address": "广州市天河区xxx",
+            "delivery_time": "2024-03-17 10:30:00"
+        },
+        "O004": {
+            "user_id": "U001",
+            "order_time": "2024-03-17 10:20:00",
+            "status": "已付款",
+            "products": [
+                {"product_id": "P007", "quantity": 1, "price": 9999},
+                {"product_id": "P009", "quantity": 1, "price": 1899}
+            ],
+            "total_amount": 11898,
+            "shipping_address": "北京市朝阳区xxx"
+        },
+        "O005": {
+            "user_id": "U004",
+            "order_time": "2024-03-17 11:30:00",
+            "status": "已发货",
+            "tracking_number": "SF1234567892",
+            "products": [
+                {"product_id": "P006", "quantity": 1, "price": 4590},
+                {"product_id": "P010", "quantity": 1, "price": 2499}
+            ],
+            "total_amount": 7089,
+            "shipping_address": "深圳市南山区xxx",
+            "estimated_delivery": "2024-03-19"
+        },
+        "O006": {
+            "user_id": "U002",
+            "order_time": "2024-03-17 13:15:00",
+            "status": "已取消",
+            "products": [
+                {"product_id": "P002", "quantity": 1, "price": 4999}
+            ],
+            "total_amount": 4999,
+            "shipping_address": "上海市浦东新区xxx",
+            "cancel_reason": "用户取消订单"
+        },
+        "O007": {
+            "user_id": "U005",
+            "order_time": "2024-03-17 14:40:00",
+            "status": "待付款",
+            "products": [
+                {"product_id": "P008", "quantity": 1, "price": 12999}
+            ],
+            "total_amount": 12999,
+            "shipping_address": "成都市武侯区xxx"
+        },
+        "O008": {
+            "user_id": "U003",
+            "order_time": "2024-03-17 16:25:00",
+            "status": "已发货",
+            "tracking_number": "SF1234567893",
+            "products": [
+                {"product_id": "P005", "quantity": 1, "price": 6799}
+            ],
+            "total_amount": 6799,
+            "shipping_address": "广州市天河区xxx",
+            "estimated_delivery": "2024-03-19"
+        },
+        "O009": {
+            "user_id": "U004",
+            "order_time": "2024-03-17 17:50:00",
+            "status": "已付款",
+            "products": [
+                {"product_id": "P001", "quantity": 1, "price": 6999},
+                {"product_id": "P009", "quantity": 1, "price": 1899}
+            ],
+            "total_amount": 8898,
+            "shipping_address": "深圳市南山区xxx"
+        },
+        "O010": {
+            "user_id": "U005",
+            "order_time": "2024-03-17 18:30:00",
+            "status": "已发货",
+            "tracking_number": "SF1234567894",
+            "products": [
+                {"product_id": "P004", "quantity": 1, "price": 2699},
+                {"product_id": "P010", "quantity": 1, "price": 2499}
+            ],
+            "total_amount": 5198,
+            "shipping_address": "成都市武侯区xxx",
+            "estimated_delivery": "2024-03-19"
+        }
+    },
+    "users": {
+        "U001": {
+            "name": "张三",
+            "phone": "13800138000",
+            "address": "北京市朝阳区xxx",
+            "vip_level": "金牌会员",
+            "register_time": "2023-01-15",
+            "total_orders": 2,
+            "total_spent": 18897
+        },
+        "U002": {
+            "name": "李四",
+            "phone": "13900139000",
+            "address": "上海市浦东新区xxx",
+            "vip_level": "普通会员",
+            "register_time": "2023-03-20",
+            "total_orders": 2,
+            "total_spent": 4598
+        },
+        "U003": {
+            "name": "王五",
+            "phone": "13700137000",
+            "address": "广州市天河区xxx",
+            "vip_level": "银牌会员",
+            "register_time": "2023-05-10",
+            "total_orders": 2,
+            "total_spent": 21798
+        },
+        "U004": {
+            "name": "赵六",
+            "phone": "13600136000",
+            "address": "深圳市南山区xxx",
+            "vip_level": "普通会员",
+            "register_time": "2023-07-25",
+            "total_orders": 2,
+            "total_spent": 12187
+        },
+        "U005": {
+            "name": "孙七",
+            "phone": "13500135000",
+            "address": "成都市武侯区xxx",
+            "vip_level": "普通会员",
+            "register_time": "2023-09-30",
+            "total_orders": 2,
+            "total_spent": 18197
+        }
+    }
+}

@@ -1,0 +1,18 @@
+# Runtime dependencies
+flask>=3.0
+pydantic>=2.0
+pydantic-settings>=2.0
+torch>=2.1
+transformers>=4.40
+sentence-transformers>=3.0
+chromadb>=0.5
+rank-bm25>=0.2
+numpy>=1.26
+scikit-learn>=1.4
+accelerate>=0.30
+einops>=0.7
+sentencepiece>=0.1.99
+protobuf>=4.25
+tiktoken>=0.6
+jieba>=0.42
+colorama>=0.4
